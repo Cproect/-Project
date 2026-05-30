@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sproect — @savvatik1</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@300;400;500&display=swap');
+
+  :root {
+    --bg: #080a0f;
+    --surface: #0e1117;
+    --card: #131720;
+    --border: rgba(255,255,255,0.07);
+    --accent1: #7b5ea7;
+    --accent2: #3a7bd5;
+    --accent3: #00d4aa;
+    --text: #e8eaf0;
+    --muted: #555b6e;
+    --glow: rgba(123, 94, 167, 0.35);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+  }
+
+  /* ── Noise + grid background ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(123,94,167,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(58,123,213,0.10) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 0h60v60H0z' fill='none'/%3E%3Cpath d='M60 0v60M0 0h60' stroke='rgba(255,255,255,0.03)' stroke-width='0.5'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 520px;
+    padding: 56px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* ── LOGO BLOCK ── */
+  .logo-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 44px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .logo-wordmark {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(2.2rem, 8vw, 3.4rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    background: linear-gradient(135deg, #fff 0%, #b39ddb 40%, #7b5ea7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    position: relative;
+  }
+
+  .logo-wordmark::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    border-radius: 2px;
+  }
+
+  .handle {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ── LINKS ── */
+  .links-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+
+  .link-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 16px 22px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    animation: fadeUp 0.8s ease both;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .link-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(123,94,167,0.07) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .link-btn:hover::before { opacity: 1; }
+
+  .link-btn:hover {
+    transform: translateY(-2px) scale(1.005);
+    border-color: rgba(123,94,167,0.4);
+    box-shadow: 0 8px 32px rgba(123,94,167,0.15), 0 2px 8px rgba(0,0,0,0.4);
+    background: #161b26;
+  }
+
+  .link-btn:active { transform: scale(0.98); }
+
+  .link-btn:nth-child(1) { animation-delay: 0.1s; }
+  .link-btn:nth-child(2) { animation-delay: 0.17s; }
+  .link-btn:nth-child(3) { animation-delay: 0.24s; }
+  .link-btn:nth-child(4) { animation-delay: 0.31s; }
+  .link-btn:nth-child(5) { animation-delay: 0.38s; }
+  .link-btn:nth-child(6) { animation-delay: 0.45s; }
+  .link-btn:nth-child(7) { animation-delay: 0.52s; }
+
+  .btn-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .btn-icon svg { width: 18px; height: 18px; }
+
+  .icon-tg   { background: linear-gradient(135deg, #1d6fa4, #2ca5e0); }
+  .icon-chat { background: linear-gradient(135deg, #1a5c8a, #1d8fc4); }
+  .icon-sup  { background: linear-gradient(135deg, #4a3080, #7b5ea7); }
+  .icon-tt   { background: linear-gradient(135deg, #010101, #2d2d2d); border: 1px solid rgba(255,255,255,0.1); }
+  .icon-ig   { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); }
+  .icon-vpn  { background: linear-gradient(135deg, #0f7b4d, #16a86a); }
+  .icon-chr  { background: linear-gradient(135deg, #7a4f1a, #c47f2e); }
+
+  .btn-label { flex: 1; }
+  .btn-label-main { display: block; font-size: 0.95rem; font-weight: 500; }
+  .btn-label-sub  { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 1px; }
+
+  .arrow {
+    color: var(--muted);
+    transition: transform 0.18s ease, color 0.18s ease;
+  }
+  .link-btn:hover .arrow { transform: translateX(4px); color: var(--accent1); }
+
+  /* ── WALLETS ── */
+  .section-title {
+    width: 100%;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    padding-left: 2px;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  .wallets-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 48px;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .wallet-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: border-color 0.2s;
+  }
+
+  .wallet-card:hover { border-color: rgba(255,255,255,0.12); }
+
+  .wallet-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    font-family: 'Unbounded', sans-serif;
+    letter-spacing: 0;
+  }
+
+  .wicon-btc  { background: linear-gradient(135deg, #f7931a, #e8820c); color: #fff; }
+  .wicon-usdt { background: linear-gradient(135deg, #26a17b, #1a7a5c); color: #fff; }
+  .wicon-trc  { background: linear-gradient(135deg, #e84142, #b01e1e); color: #fff; }
+  .wicon-eth  { background: linear-gradient(135deg, #627eea, #3a56c0); color: #fff; }
+
+  .wallet-info { flex: 1; min-width: 0; }
+  .wallet-name {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #a0a8bc;
+    letter-spacing: 0.03em;
+    margin-bottom: 3px;
+  }
+  .wallet-addr {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 230px;
+  }
+
+  .copy-btn {
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+    min-width: 88px;
+    text-align: center;
+  }
+
+  .copy-btn:hover {
+    background: rgba(123,94,167,0.15);
+    border-color: rgba(123,94,167,0.35);
+    color: #c3aeed;
+  }
+
+  .copy-btn.copied {
+    background: rgba(0,212,170,0.12);
+    border-color: rgba(0,212,170,0.35);
+    color: var(--accent3);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    width: 100%;
+    max-width: 520px;
+    padding: 24px 20px 32px;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+
+  footer p {
+    font-size: 0.68rem;
+    color: #3a3f4e;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 420px) {
+    .wrap { padding: 44px 16px 32px; }
+    .wallet-addr { max-width: 140px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- LOGO -->
+  <div class="logo-block">
+    <div class="logo-wordmark">Sproect</div>
+    <div class="handle">@savvatik1</div>
+  </div>
+
+  <!-- MAIN LINKS -->
+  <div class="links-section">
+
+    <a class="link-btn" href="https://t.me/Sproect" target="_blank" rel="noopener">
+      <div class="btn-icon icon-tg">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      </div>
+      <div class="btn-label">
+        <span class="btn-label-main">Telegram-канал</span>
+        <span class="btn-label-sub">@Sproect</span>
+      </div>
+      <svg class="arrow" viewBox="0 0 16 16" width="14" fill="currentColor"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+
+    <a class="link-btn" href="https://t.me/S_proect" target="_blank" rel="noopener">
+      <div class="btn-icon icon-chat">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M20 2H4c-1.103 0-2 .897-2 2v18l4-4h14c1.103 0 2-.897 2-2V4c0-1.103-.897-2-2-2zm-2 11H6v-2h12v2zm0-4H6V7h12v2z"/></svg>
+      </div>
+      <div class="btn-label">
+        <span class="btn-label-main">Telegram-чат</span>
+        <span class="btn-label-sub">@S_proect</span>
+      </div>
+      <svg class="arrow" viewBox="0 0 16 16" width="14" fill="currentColor"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+
+    <a class="link-btn" href="https://t.me/Savattii" target="_blank" rel="noopener">
+      <div class="btn-icon icon-sup">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      </div>
+      <div class="btn-label">
+        <span class="btn-label-main">Поддержка / Связаться</span>
+        <span class="btn-label-sub">@Savattii</span>
+      </div>
+      <svg class="arrow" viewBox="0 0 16 16" width="14" fill="currentColor"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+
+    <a class="link-btn" href="https://www.tiktok.com/@savvatik1?_r=1&_t=ZS-96lpT6xVDbp" target="_blank" rel="noopener">
+      <div class="btn-icon icon-tt">
+        <svg viewBox="0 0 24 24" fill="white" width="18"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9.07a8.16 8.16 0 004.77 1.52V7.14a4.85 4.85 0 01-1-.45z"/></svg>
+      </div>
+      <div class="btn-label">
+        <span class="btn-label-main">TikTok</span>
+        <span class="btn-label-sub">@savvatik1</span>
+      </div>
+      <svg class="arrow" viewBox="0 0 16 16" width="14" fill="currentColor"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+
+    <a class="link-btn" href="https://www.instagram.com/sabagamezardashvili?igsh=MXVubTZpc2szOGJ4OA==" target="_blank" rel="noopener">
+      <div class="btn-icon icon-ig">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </div>
+      <div class="btn-label">
+        <span class="btn-label-main">Instagram*</span>
+        <span class="btn-label-sub">@sabagamezardashvili</span>
+      </div>
+      <svg class="arrow" viewBox="0 0 16 16" width="14" fill="currentColor"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+
+    <a class="link-btn" href="https://t.me/Nyvoibot" target="_blank" rel="noopener">
+      <div class="btn-icon icon-vpn">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l5 2.18V11c0 3.5-2.33 6.79-5 7.93-2.67-1.14-5-4.43-5-7.93V7.18L12 5z"/></svg>
+      </div>
+      <div class="btn-label">
+        <span class="btn-label-main">VPN</span>
+        <span class="btn-label-sub">@Nyvoibot</span>
+      </div>
+      <svg class="arrow" viewBox="0 0 16 16" width="14" fill="currentColor"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+
+    <a class="link-btn" href="https://www.rustore.ru/catalog/app/com.sabe.moygreh" target="_blank" rel="noopener">
+      <div class="btn-icon icon-chr">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      </div>
+      <div class="btn-label">
+        <span class="btn-label-main">Христианское приложение</span>
+        <span class="btn-label-sub">Мой Грех — RuStore</span>
+      </div>
+      <svg class="arrow" viewBox="0 0 16 16" width="14" fill="currentColor"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+
+  </div>
+
+  <!-- WALLETS -->
+  <div class="section-title">Реквизиты для поддержки</div>
+  <div class="wallets-section">
+
+    <div class="wallet-card">
+      <div class="wallet-icon wicon-btc">₿</div>
+      <div class="wallet-info">
+        <div class="wallet-name">Bitcoin (BTC)</div>
+        <div class="wallet-addr">bc1qnsgy36cxma07hkwpq22jjdfkkl79czkn4t32sv</div>
+      </div>
+      <button class="copy-btn" data-addr="bc1qnsgy36cxma07hkwpq22jjdfkkl79czkn4t32sv">Скопировать</button>
+    </div>
+
+    <div class="wallet-card">
+      <div class="wallet-icon wicon-usdt">₮</div>
+      <div class="wallet-info">
+        <div class="wallet-name">USDT (TON)</div>
+        <div class="wallet-addr">UQCIIac4owutYHNezmFnwxu9vF5oTayeAy3NFTQ78YnhaJz-</div>
+      </div>
+      <button class="copy-btn" data-addr="UQCIIac4owutYHNezmFnwxu9vF5oTayeAy3NFTQ78YnhaJz-">Скопировать</button>
+    </div>
+
+    <div class="wallet-card">
+      <div class="wallet-icon wicon-trc">₮</div>
+      <div class="wallet-info">
+        <div class="wallet-name">USDT (TRC-20)</div>
+        <div class="wallet-addr">TCS4zwBHfw8StSzhwKePGgWBzp8rcEeUuF</div>
+      </div>
+      <button class="copy-btn" data-addr="TCS4zwBHfw8StSzhwKePGgWBzp8rcEeUuF">Скопировать</button>
+    </div>
+
+    <div class="wallet-card">
+      <div class="wallet-icon wicon-eth">Ξ</div>
+      <div class="wallet-info">
+        <div class="wallet-name">Ethereum (ETH)</div>
+        <div class="wallet-addr">0x4ebd85c6E34292823B0ad7A5084bA4AAeE8c6842</div>
+      </div>
+      <button class="copy-btn" data-addr="0x4ebd85c6E34292823B0ad7A5084bA4AAeE8c6842">Скопировать</button>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  <p>*Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой на территории РФ.</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const addr = btn.dataset.addr;
+      try {
+        await navigator.clipboard.writeText(addr);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = addr;
+        ta.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      btn.textContent = 'Скопировано!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Скопировать';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  });
+</script>
+
+</body>
+</html>
